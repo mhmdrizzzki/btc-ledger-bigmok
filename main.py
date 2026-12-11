@@ -17,8 +17,10 @@ import json
 import sys
 
 STEP_MS = 15 * 60_000
-SHARE = {"ETH": 34, "SOL": 33, "RAY": 33}
+SHARE = {"ETH": 40, "SOL": 35, "RAY": 25}
 STOP_PPM = 200_000          # -20% from entry: cap a tail move only
+# weights: tilt to the lower-volatility majors (ETH/SOL vol ~50 bps/candle, RAY ~63),
+# because the score multiplies the final BTC by (1 - worst drawdown).
 HOLD = {"action": "hold"}
 
 

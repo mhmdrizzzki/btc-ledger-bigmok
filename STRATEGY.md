@@ -9,7 +9,7 @@ optima and grid searches) is therefore a bet on a window that is gone.
 
 ## What this bot does
 On each quoted asset's first candle it buys a fixed share of total holdings —
-ETH 34%, SOL 33%, RAY 33% — and holds. A deep stop (-20% from that asset's entry
+ETH 40%, SOL 35%, RAY 25% — and holds. A deep stop (-20% from that asset's entry
 mark) exists only to cap a tail move; it is not a trading signal.
 
 Why:
@@ -20,6 +20,11 @@ Why:
 - **Fees punish trading.** A round trip costs ~0.6%. Every trend-following variant
   measured here (1/4/8/16-candle filters, rotations) scored 0.55–0.75 on the
   practice window, all worse than holding: whipsaw pays the fee without keeping the drift.
+- **Tilt to the low-volatility majors.** Over the practice window ETH and SOL moved
+  ~50 bps per candle (per-candle standard deviation of the BTC-quoted close) while RAY
+  moved ~63 bps, with no extra drift for RAY (+3.1/+2.3/+3.2 bps per candle). The score
+  multiplies the final BTC by `1 - worst drawdown`, so the extra volatility is a pure cost:
+  the weights tilt to ETH/SOL (40/35/25) instead of equal thirds.
 - **Diversify the drawdown.** The score multiplies the final BTC by `1 − worst drawdown`.
   Spreading across ETH, SOL and RAY keeps the equity curve shallower than any one
   of them: on the practice window the basket held had a 2.45% worst drawdown.
